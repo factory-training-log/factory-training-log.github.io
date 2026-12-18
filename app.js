@@ -16,7 +16,7 @@ function rebuildCats(m){
 }
 const S={cats:new Map(),sessions:new Map(),emps:new Map(),att:new Map(),cat:'all',sel:null,tab:'info',drawer:null,loaded:false,ro:false,ph:{},demoSig:new Map(),demoPh:new Map()};
 /* ---------- data layer: Apps Script backend or demo ---------- */
-const API='__API__';
+const API='https://script.google.com/macros/s/AKfycbzQgOxg9KGwWJx7wuXi9rkKDvcpVmObhho7pXzJynk8mhjkp2hjtqSADoxzG6fNy7EFqQ/exec';
 const PAGE=document.body.dataset.page||'home';
 let KEY='';try{KEY=localStorage.getItem('ftl_key')||''}catch(_){}
 const D={
@@ -42,8 +42,8 @@ const D={
   async sig(id){if(this.mode==='cloud')return (await this.call('sig',{id})).sig;return S.demoSig.get(id)||''},
   async photos(sid){if(this.mode==='cloud')return (await this.call('photos',{sid})).photos;return [...S.demoPh].filter(([k,p])=>p.sid===sid).map(([k,p])=>({id:k,thumb:p.thumb,at:p.at}))},
   async photo(id){if(this.mode==='cloud')return (await this.call('photo',{id})).data;return (S.demoPh.get(id)||{}).full},
-  async upload(sid,full,thumb){if(this.mode==='cloud')return this.call('upload',{sid,full,thumb});S.demoPh.set('p_'+rid(),{sid,full,thumb,at:new Date().toISOString()});afterLocal()},
-  async delPhoto(id){if(this.mode==='cloud')return this.call('delPhoto',{id});S.demoPh.delete(id);afterLocal()},
+  async upload(sid,full,thumb){delete S.ph[sid];if(this.mode==='cloud')return this.call('upload',{sid,full,thumb});S.demoPh.set('p_'+rid(),{sid,full,thumb,at:new Date().toISOString()});afterLocal()},
+  async delPhoto(id){S.ph={};if(this.mode==='cloud')return this.call('delPhoto',{id});S.demoPh.delete(id);afterLocal()},
   async connect(k){const old=KEY;KEY=k.trim();try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:KEY,action:'load'})});const j=await r.json();
       if(!j.ok){KEY=old;return false}try{localStorage.setItem('ftl_key',KEY)}catch(_){}this.mode='cloud';clearLocal();applyState(j.state);setStatus('● 已連線','ok');return true}catch(e){KEY=old;throw e}},
   disconnect(bad){KEY='';try{localStorage.removeItem('ftl_key');localStorage.removeItem('ftl_cache')}catch(_){}this.mode='demo';clearLocal();seedDemo();rerender();setStatus('試用模式・點此連線','demo');if(bad)toast('存取碼不正確或已更換，請重新輸入')}
@@ -164,7 +164,7 @@ function renderDetail(){
   const c=catOf(s.cat);const at=attOf(s.id);const ros=s.roster||[];const[st,col]=stateOf(s);
   const signed=new Set(at.map(a=>a.empId));const missing=ros.filter(id=>!signed.has(id)).map(id=>S.emps.get(id)).filter(Boolean);
   const pct=ros.length?Math.round(at.length/ros.length*100):0;
-  const tabs=[['info','資訊',''],['roster','名單',ros.length],['sign','簽到',at.length],['photo','照片',(s.photos||[]).length]];
+  const tabs=[['info','資訊',''],['roster','名單',ros.length],['sign','簽到',at.length],['photo','照片',Number(s.pc)||0]];
   p.innerHTML=`<div class="detail" style="flex:1;min-height:0;display:grid">
    <div class="dmain">
     <div class="dtop" style="--c:${esc(c.c)}">
@@ -203,11 +203,14 @@ function renderDetail(){
       return `<button class="pp ${a?'done':''}" onclick="${a?`viewSig('${s.id}','${id}')`:`openSign('${s.id}','${id}')`}"><span class="av">${a?'✓':esc(e.name.slice(0,1))}</span><div><b>${esc(e.name)}</b><small>${a?'已簽 '+hm(a.time):esc(e.dept||'未簽到')}</small></div></button>`}).join('')}</div>`
       :`<div class="empty">名單是空的，先到「名單」分頁勾選要上課的人</div>`;
   }else{
-    const ph=s.photos||[];
+    const ph=S.ph[s.id];
+    if(!ph){S.ph[s.id]='loading';D.photos(s.id).then(l=>{S.ph[s.id]=l||[];if(S.sel===s.id&&S.tab==='photo')renderDetail()}).catch(e=>{delete S.ph[s.id];fail(e)})}
+    const list=Array.isArray(ph)?ph:[];
+    const okImg=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
     b.innerHTML=`<label class="drop" id="drop">📷 點這裡或把照片拖進來（可多張，手機可直接拍照）
       <input type="file" accept="image/*" multiple style="display:none" onchange="upPhotos('${s.id}',this.files);this.value=''"></label>
-      <div class="photos">${ph.map((x,i)=>`<div class="ph-i"><img src="${x.url&&String(x.url).startsWith('/_blob/')?esc(x.url):'/_blob/'+esc(x.id)}" alt="" loading="lazy" onclick="lightbox(this.src)"><button class="x" onclick="delPhoto('${s.id}',${i})">✕</button></div>`).join('')}</div>
-      ${ph.length?'':'<div class="empty">還沒有現場照片</div>'}`;
+      <div class="photos">${list.filter(x=>okImg(x.thumb)).map(x=>`<div class="ph-i"><img src="${x.thumb}" alt="" onclick="lightbox('${esc(x.id)}')"><button class="x" onclick="delPhoto('${s.id}','${esc(x.id)}')">✕</button></div>`).join('')}</div>
+      ${ph==='loading'||!ph?'<div class="empty">讀取照片…</div>':list.length?'':'<div class="empty">還沒有現場照片</div>'}`;
     const d=$('drop');['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('hot')}));
     ['dragleave','drop'].forEach(e=>d.addEventListener(e,()=>d.classList.remove('hot')));
     d.addEventListener('drop',ev=>{ev.preventDefault();upPhotos(s.id,ev.dataTransfer.files)});
@@ -422,7 +425,7 @@ const HDR=['日期','開始','結束','類別','課程','培訓人','地點','�
 function exportSession(id){const s=S.sessions.get(id);saveCsv(`簽到表_${s.date}_${s.title}.csv`,[HDR,...sessRows([s])])}
 function exportAll(){saveCsv(`培訓簽到明細_${today()}.csv`,[HDR,...sessRows(sortedSessions())])}
 function exportSessionsCsv(){saveCsv(`培訓場次總表_${today()}.csv`,[['日期','開始','結束','類別','課程','培訓人','地點','應到','實到','到訓率','時數','照片數'],
-  ...sortedSessions().map(s=>{const a=attOf(s.id).length,r=(s.roster||[]).length;return[s.date,s.start,s.end,catOf(s.cat).n,s.title,s.trainer,s.place,r,a,r?Math.round(a/r*100)+'%':'',hours(s),(s.photos||[]).length]})])}
+  ...sortedSessions().map(s=>{const a=attOf(s.id).length,r=(s.roster||[]).length;return[s.date,s.start,s.end,catOf(s.cat).n,s.title,s.trainer,s.place,r,a,r?Math.round(a/r*100)+'%':'',hours(s),Number(s.pc)||0]})])}
 function exportPersons(){const m=new Map();S.emps.forEach(e=>m.set(e.id,{e,h:0,c:{}}));
   S.att.forEach(a=>{const s=S.sessions.get(a.sid);const x=m.get(a.empId);if(s&&x){x.h+=hours(s);x.c[s.cat]=(x.c[s.cat]||0)+1}});
   saveCsv(`個人訓練履歷_${today()}.csv`,[['工號','姓名','部門','總時數',...CK.map(k=>CATS[k].n)],...[...m.values()].map(x=>[x.e.no,x.e.name,x.e.dept,Math.round(x.h*10)/10,...CK.map(k=>x.c[k]||0)])])}
