@@ -1,0 +1,1 @@
+# factory-training-log.github.io
