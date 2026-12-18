@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://factory-training-log.github.io/sitemap.xml

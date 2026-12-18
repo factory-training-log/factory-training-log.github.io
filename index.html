@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鞋廠培訓紀錄追蹤站｜消防・精實・HR 培訓簽到與照片紀錄</title>
+<meta name="description" content="免費的工廠培訓紀錄網頁：記錄培訓時間、培訓人、名單、手寫簽到與現場照片，可自訂培訓種類並匯出 Excel，適合鞋廠與各類工廠的教育訓練與稽核佐證。">
+<link rel="canonical" href="https://factory-training-log.github.io/">
+<meta property="og:title" content="鞋廠培訓紀錄追蹤站｜消防・精實・HR 培訓簽到與照片紀錄">
+<meta property="og:description" content="免費的工廠培訓紀錄網頁：記錄培訓時間、培訓人、名單、手寫簽到與現場照片，可自訂培訓種類並匯出 Excel，適合鞋廠與各類工廠的教育訓練與稽核佐證。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://factory-training-log.github.io/">
+<meta property="og:image" content="https://factory-training-log.github.io/og.png">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2307080a%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22>👟</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"鞋廠培訓紀錄追蹤站","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"免費的工廠培訓紀錄網頁：記錄培訓時間、培訓人、名單、手寫簽到與現場照片，可自訂培訓種類並匯出 Excel，適合鞋廠與各類工廠的教育訓練與稽核佐證。","url":"https://factory-training-log.github.io/"}</script>
+</head>
+<body data-page="home">
+<div class="bgfx"></div>
+<section id="home" class="view on">
+  <div class="hhead">
+    <div class="brand"><div class="logo"><i></i><i></i><i></i><b></b></div><div><small>FLOW CHAIN TECH</small><span class="h">培訓紀錄追蹤站</span></div></div>
+    <span class="status" id="st1">連線中…</span>
+  </div>
+  <div class="hero">
+    <div>
+      <h1 class="h">每一堂訓練<br><em>都有據可查</em></h1>
+      <p><span id="hcats"></span>　｜　時間、培訓人、名單、簽到、現場照片，一頁記齊</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="num" id="k1">0</div><span>本月場次</span></div>
+      <div class="kpi"><div class="num" id="k2">0%</div><span>簽到率</span></div>
+      <div class="kpi"><div class="num" id="k3">0</div><span>累計人時</span></div>
+    </div>
+  </div>
+  <div class="map" id="hmap"></div>
+  <div class="hfoot">
+    <button class="btn gold" onclick="openSessionForm()">＋ 新增培訓</button>
+    <a class="btn" href="track.html">進入追蹤頁 →</a>
+    <div class="today" id="htoday"></div>
+    <a class="mini flink" href="privacy.html">隱私說明</a>
+  </div>
+</section>
+<div id="checkin"></div>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>

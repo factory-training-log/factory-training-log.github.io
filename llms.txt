@@ -1,0 +1,7 @@
+# 鞋廠培訓紀錄追蹤站 Factory Training Log
+
+免費網頁工具，讓工廠記錄教育訓練：培訓種類（消防、精實、HR、工廠，可自訂）、日期時間、培訓人、地點、應到名單、員工手寫簽到、現場照片，並計算到訓率與人時，可匯出 CSV（Excel）。
+
+- 首頁: https://factory-training-log.github.io/
+- 追蹤頁: https://factory-training-log.github.io/track.html
+- 沒有存取碼可用試用模式（資料不儲存）；工廠用存取碼連線後資料存在該廠 Google 試算表與雲端硬碟。

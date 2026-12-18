@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>培訓追蹤頁｜鞋廠培訓紀錄追蹤站</title>
+<meta name="description" content="每一場培訓的名單、簽到、到訓率、人時與現場照片，一頁管理；未簽到追蹤與 CSV 匯出。">
+<link rel="canonical" href="https://factory-training-log.github.io/track.html">
+<meta property="og:title" content="培訓追蹤頁｜鞋廠培訓紀錄追蹤站">
+<meta property="og:description" content="每一場培訓的名單、簽到、到訓率、人時與現場照片，一頁管理；未簽到追蹤與 CSV 匯出。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://factory-training-log.github.io/track.html">
+<meta property="og:image" content="https://factory-training-log.github.io/og.png">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2307080a%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22>👟</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"鞋廠培訓紀錄追蹤站","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"zh-Hant","offers":{"@type":"Offer","price":"0","priceCurrency":"TWD"},"description":"每一場培訓的名單、簽到、到訓率、人時與現場照片，一頁管理；未簽到追蹤與 CSV 匯出。","url":"https://factory-training-log.github.io/"}</script>
+</head>
+<body data-page="track">
+<div class="bgfx"></div>
+<section id="track" class="view on">
+  <div class="syl">
+    <div class="goal">
+      <div class="ring" id="gring"><b id="gpct">0%</b></div>
+      <div class="t" style="min-width:0;flex:1">
+        <small>終點 GOAL</small>
+        <div class="h">全廠員工 100% 完訓，紀錄隨時可稽核</div>
+        <p id="gsub">已簽到 0 / 應到 0 人次</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><a class="back" href="./">← 首頁</a><span class="status" id="st1">連線中…</span></div>
+    </div>
+    <div class="rail" id="rail"><div class="shoe" id="shoe">👟</div></div>
+  </div>
+
+  <div class="work" id="work">
+    <div class="panel lp">
+      <div class="ph">
+        <input id="q" placeholder="搜尋課程、培訓人…" oninput="renderList()">
+        <button class="btn gold sm" onclick="openSessionForm()">＋</button>
+      </div>
+      <div class="list" id="slist"></div>
+    </div>
+    <div class="panel dp" id="dpanel"></div>
+  </div>
+
+  <div class="trk" id="trk">
+    <button data-d="emp" onclick="toggleDrawer('emp')"><span class="k">1</span><b>員工名冊</b><small id="tk1">0 人</small><span class="ar">▸</span></button>
+    <button data-d="miss" onclick="toggleDrawer('miss')"><span class="k">2</span><b>未簽到追蹤</b><small id="tk2">0 人次</small><span class="ar">▸</span></button>
+    <button data-d="exp" onclick="toggleDrawer('exp')"><span class="k">3</span><b>匯出紀錄</b><small>CSV / Excel</small><span class="ar">▸</span></button>
+  </div>
+  <div class="drawer panel" id="drawer"></div>
+</section>
+<div id="checkin"></div>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js?v=1"></script>
+</body>
+</html>
